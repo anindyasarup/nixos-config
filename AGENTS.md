@@ -12,7 +12,7 @@ applies.
 
 Homebrew exists only through nix-darwin's `homebrew.*` module
 (`modules/homebrew.nix`). Never run `brew install` or `brew tap` outside
-it. A cask needs one of two reasons:
+it. A cask or formula needs one of these reasons:
 
 1. The software needs a vendor-signed installer plus a macOS
    system/network/kernel extension approved through Apple's flow, which
@@ -20,6 +20,9 @@ it. A cask needs one of two reasons:
 2. A GUI app nixpkgs can't keep usable on `aarch64-darwin`: absent, or
    packaged in a way that can't stay current (e.g. pinned to a version the
    vendor's CDN purges before the flake gets bumped).
+3. A CLI tool that releases faster than nixpkgs tracks and is slow to
+   compile, where staying current through Nix means building it locally.
+   Install it as a formula from the vendor's tap.
 
 Check nixpkgs first. "Awkward to package" or "easier via brew" doesn't
 qualify for something nixpkgs ships and keeps working. Ask the user before
