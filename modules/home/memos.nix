@@ -12,6 +12,7 @@ let
   port = 5230;
   dataDirectory = "${home}/Library/Application Support/memos";
   logFile = "${home}/Library/Logs/memos.log";
+  logLevel = "warn";
 in
 {
   launchd.agents.memos = {
@@ -25,6 +26,8 @@ in
         (toString port)
         "--data"
         dataDirectory
+        "--log-level"
+        logLevel
       ];
       RunAtLoad = true;
       KeepAlive = true;
