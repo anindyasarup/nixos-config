@@ -67,6 +67,7 @@
       };
       base_keymap = "JetBrains";
       ui_font_size = 21;
+      buffer_font_family = "JetBrainsMono Nerd Font Mono";
       buffer_font_size = 20;
       theme = {
         mode = "system";
