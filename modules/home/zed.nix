@@ -19,6 +19,7 @@
       "just"
       "csv"
       "xml"
+      "git-firefly"
     ];
     userSettings = {
       languages = {
