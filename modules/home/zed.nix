@@ -80,7 +80,7 @@
       };
       format_on_save = "on";
       relative_line_numbers = "enabled";
-      mouse_wheel_zoom = true;
+      mouse_wheel_zoom = false;
     };
     mutableUserSettings = false;
     mutableUserKeymaps = false;
