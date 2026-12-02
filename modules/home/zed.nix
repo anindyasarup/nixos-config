@@ -50,7 +50,6 @@
         };
       };
       terminal = {
-        font_family = "JetBrainsMono Nerd Font Mono";
         font_features = {
           calt = true;
         };
@@ -72,6 +71,10 @@
       ui_font_size = 21;
       buffer_font_family = "JetBrainsMono Nerd Font Mono";
       buffer_font_size = 20;
+      buffer_line_height = "comfortable";
+      tabs = {
+        git_status = true;
+      };
       theme = {
         mode = "system";
         light = "One Light";
