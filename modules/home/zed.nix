@@ -51,6 +51,9 @@
       };
       terminal = {
         font_family = "JetBrainsMono Nerd Font Mono";
+        font_features = {
+          calt = true;
+        };
         shell = {
           program = "${pkgs.bashInteractive}/bin/bash";
         };
