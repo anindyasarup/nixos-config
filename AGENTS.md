@@ -42,8 +42,9 @@ Current casks:
   the settings and sets `package = null`. It points Zed at nixd and nixfmt
   by store path, since `extraPackages` only works with a nix-built Zed.
 - `rex` (reason 2, in-repo tap): installed as `anindyasarup/local/rex`
-  from `homebrew-local/`. Rex's Sparkle updater owns updates and the
-  `rex` CLI. See `docs/adr/0014-rex-cask-from-in-repo-tap.md`.
+  from `homebrew-local/`. Rex's Sparkle updater owns updates. The `rex`
+  CLI is put on `PATH` inside Rex terminals by `modules/home/rex.nix`.
+  See `docs/adr/0014-rex-cask-from-in-repo-tap.md`.
 
 The `brew` binary itself comes from the `nix-homebrew` flake input (wired
 in `flake.nix`), so `just rebuild` alone installs everything.
@@ -151,6 +152,14 @@ machines share one `vars.nix` schema. Work git identity lives in
   Removing a cask from the list doesn't untrust it: trust entries persist
   in `~/.homebrew/trust.json`, so run
   `brew untrust --cask anindyasarup/local/rex` by hand.
+- `modules/home/rex.nix` prepends `REX_BIN_DIR` to `PATH`. The line must
+  stay last in zsh and bash init, so nothing reorders `PATH` after it, and
+  out of `home.sessionPath`, where it adds an empty entry outside Rex.
+  Rex settings live in its `com.superlogical.rex` preferences domain,
+  and the same module pins only chosen keys there. The keys are
+  undocumented and a Rex update may rename them. A rebuild resets them to
+  the config values, so after changing a setting in Rex's Settings, find
+  its key with `defaults read com.superlogical.rex` and copy it in.
 - `AppleSymbolicHotKeys."64".enabled = false` (`modules/system-defaults.nix`)
   frees `⌘Space` for Raycast. `defaults write` replaces the whole key, so
   any new `AppleSymbolicHotKeys` entries must sit in the same attrset as

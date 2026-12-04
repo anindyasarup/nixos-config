@@ -13,6 +13,7 @@
     ./ghostty.nix
     ./neovim.nix
     ./zed.nix
+    ./rex.nix
     ./memos.nix
   ];
 
