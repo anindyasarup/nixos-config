@@ -36,6 +36,7 @@ modules/
   nix-gc.nix            weekly garbage collection via launchd
   work.nix              work-only extras, layered on top of personal
   home/                 home-manager: packages, git, shell, editors, terminal
+homebrew-local/     in-repo Homebrew tap (the Rex cask), placed by nix-homebrew
 docs/adr/           design decisions, with the reasoning
 ```
 

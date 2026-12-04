@@ -41,6 +41,9 @@ Current casks:
   means compiling Zed's Rust locally. `modules/home/zed.nix` still owns
   the settings and sets `package = null`. It points Zed at nixd and nixfmt
   by store path, since `extraPackages` only works with a nix-built Zed.
+- `rex` (reason 2, in-repo tap): installed as `anindyasarup/local/rex`
+  from `homebrew-local/`. Rex's Sparkle updater owns updates and the
+  `rex` CLI. See `docs/adr/0014-rex-cask-from-in-repo-tap.md`.
 
 The `brew` binary itself comes from the `nix-homebrew` flake input (wired
 in `flake.nix`), so `just rebuild` alone installs everything.
@@ -142,6 +145,12 @@ machines share one `vars.nix` schema. Work git identity lives in
 - `bump-flake.yaml`'s `cron: "0 16 * * *"` is 2am Melbourne in AEST and
   3am during AEDT (roughly Oct-Apr). GitHub cron is UTC-only; accept the
   drift.
+- `nix-homebrew.taps` (`modules/homebrew.nix`) attr names must be
+  `user/homebrew-<name>`: `anindyasarup/homebrew-local` is the tap
+  `anindyasarup/local`, so renaming the attr silently renames the tap.
+  Removing a cask from the list doesn't untrust it: trust entries persist
+  in `~/.homebrew/trust.json`, so run
+  `brew untrust --cask anindyasarup/local/rex` by hand.
 - `AppleSymbolicHotKeys."64".enabled = false` (`modules/system-defaults.nix`)
   frees `⌘Space` for Raycast. `defaults write` replaces the whole key, so
   any new `AppleSymbolicHotKeys` entries must sit in the same attrset as

@@ -1,6 +1,11 @@
 _:
 
 {
+  nix-homebrew.taps."anindyasarup/homebrew-local" = builtins.path {
+    path = ../homebrew-local;
+    name = "homebrew-local";
+  };
+
   homebrew = {
     enable = true;
     onActivation = {
@@ -16,6 +21,7 @@ _:
       "whatsapp"
       "brave-browser"
       "zed"
+      "anindyasarup/local/rex"
     ];
   };
 }
