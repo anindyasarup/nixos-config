@@ -60,11 +60,11 @@
         "mattpocock-skills": "mattpocock-skills"
       },
       "locked": {
-        "lastModified": 1796223371,
-        "narHash": "sha256-EYZnBWdvDN6cDDiYtzgLRg4BBjp8JN9TnBIqOAugMyg=",
+        "lastModified": 1796374900,
+        "narHash": "sha256-EwqR6iYhBCEdt59jjgqERgdE6v3LGxt9hYuCd5eZ7EQ=",
         "owner": "anindyasarup",
         "repo": "harness-config",
-        "rev": "d2f8a99b4fb7a6c8d1c23f02dbbc38382a80539c",
+        "rev": "3c85b51a7783b927dda66e6a81d98c2c0504723e",
         "type": "github"
       },
       "original": {
@@ -112,11 +112,11 @@
     "mattpocock-skills": {
       "flake": false,
       "locked": {
-        "lastModified": 1796078521,
-        "narHash": "sha256-iN7Ynrt9tr+unpt0f1/hgc09jt/Ob0TnVFA+NRUkIKY=",
+        "lastModified": 1796374162,
+        "narHash": "sha256-DwMziOCfKM01ZARUr2+w83Fi/I1t8PgcFegqTgtJBzg=",
         "owner": "mattpocock",
         "repo": "skills",
-        "rev": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
+        "rev": "1429e4df7b36da88b03123bbe70dd62bb512bc18",
         "type": "github"
       },
       "original": {
@@ -132,11 +132,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796097184,
-        "narHash": "sha256-ODt8fCTzG7Ijfja5S9j9Ea9Gle0XJrbeVRwuCG58ut8=",
+        "lastModified": 1796352728,
+        "narHash": "sha256-WCJhx2FSyKfD6WUafVV0uQdMSzxHh6deihCY1P5zvRg=",
         "owner": "nix-darwin",
         "repo": "nix-darwin",
-        "rev": "1722c669c27ac41528d73e4933f4bbede026f34b",
+        "rev": "577bc862f3874459327c8b4cdf40c276c7e3f496",
         "type": "github"
       },
       "original": {
