@@ -1,4 +1,4 @@
-{ lib, ... }:
+{ lib, pkgs, ... }:
 
 let
   prependRexBinDirToPath = ''
@@ -21,5 +21,10 @@ in
     "Workspace.darkThemeID" = "merino-dark";
     "Workspace.lightThemeID" = "merino-light";
     "Workspace.interfaceStyle" = "blendTheme";
+    "Workspace.terminalStartupCommand" = "${pkgs.bashInteractive}/bin/bash -l";
+    "Workspace.terminalFontName" = "JetBrainsMono Nerd Font Mono";
+    "Workspace.terminalOptionKeyBehavior" = "actsAsAlt";
+    "Workspace.showsProgramActivityNotifications" = true;
+    "Workspace.prefersGeneratedTitles" = true;
   };
 }

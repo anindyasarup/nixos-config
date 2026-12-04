@@ -25,7 +25,9 @@ So `rex` is on `PATH` only inside Rex terminals.
 
 Rex settings are pinned in its `com.superlogical.rex` preferences domain
 until `init.lua`'s `rex.set` covers general settings, then move to a
-managed `init.lua`.
+managed `init.lua`. The pinned settings reproduce the Ghostty setup
+(bash login shell, Nerd Font, Option as Alt), and the theme stays on
+Rex's default Merino themes, pinned explicitly.
 
 nix-homebrew registers the tap (`nix-homebrew.taps`, mixed mode) from a
 fixed-name store path of the folder. There is no `homebrew.taps` entry,

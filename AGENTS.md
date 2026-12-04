@@ -130,7 +130,9 @@ machines share one `vars.nix` schema. Work git identity lives in
   Alt+. bindings.
 - Theme is synced across `modules/home/ghostty.nix` ("Atom One Dark"),
   `modules/home/neovim.nix` (`onedark-nvim`), and `modules/home/zed.nix`
-  (One Light/One Dark). Change all three together.
+  (One Light/One Dark). Change all three together. Rex
+  (`modules/home/rex.nix`) deliberately keeps its default Merino themes
+  and is not part of the One Dark sync.
 - Zed settings live only in `modules/home/zed.nix`. All four
   `mutableUser*` options are `false` because home-manager's default
   jq-merge never removes deleted keys. As a result, changes made in Zed's
@@ -160,6 +162,10 @@ machines share one `vars.nix` schema. Work git identity lives in
   undocumented and a Rex update may rename them. A rebuild resets them to
   the config values, so after changing a setting in Rex's Settings, find
   its key with `defaults read com.superlogical.rex` and copy it in.
+  Key names come from the app binary's `Workspace.*` strings; confirm a
+  value's format by setting it once in Rex and reading it back with
+  `defaults read-type`. Rex starts Nix bash as a login shell and sends
+  Alt for Option, for the same reasons as Ghostty.
 - `AppleSymbolicHotKeys."64".enabled = false` (`modules/system-defaults.nix`)
   frees `⌘Space` for Raycast. `defaults write` replaces the whole key, so
   any new `AppleSymbolicHotKeys` entries must sit in the same attrset as
